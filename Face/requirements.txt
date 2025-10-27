@@ -1,0 +1,12 @@
+numpy
+scipy
+scikit-learn
+librosa
+joblib
+tqdm
+soundfile
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+aiofiles

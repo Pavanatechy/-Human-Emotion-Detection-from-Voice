@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Voice Emotion Detection</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <h1>Voice Emotion Detection</h1>
+
+      <div id="status" class="status">{% if model_loaded %}Model loaded and ready.{% else %}<strong>No model loaded.</strong> Place a model at <code>src/model.joblib</code> or set the <code>VED_MODEL</code> env var.{% endif %}</div>
+
+      {% if error %}
+        <div class="error">Error: {{ error }}</div>
+      {% endif %}
+
+      <div class="card">
+        <label class="file-label">
+          <input id="file" type="file" accept="audio/*">
+          <span>Select audio file</span>
+        </label>
+        <button id="uploadBtn" class="btn" disabled>Upload & Predict</button>
+      </div>
+
+      <section id="result" class="card hidden">
+        <h2>Prediction</h2>
+        <div id="predLabel" class="pred-label">—</div>
+        <audio id="player" controls class="player"></audio>
+        <div id="probs" class="probs"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

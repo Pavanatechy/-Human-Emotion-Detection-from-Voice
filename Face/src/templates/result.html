@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Prediction Result</title>
+  </head>
+  <body>
+    <h1>Prediction</h1>
+    <p><strong>Label:</strong> {{ label }}</p>
+    {% if probs %}
+      <h3>Scores</h3>
+      <ul>
+      {% for l, p in probs %}
+        <li>{{ l }}: {{ "%.3f"|format(p) }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+    <a href="/">Back</a>
+  </body>
+</html>
